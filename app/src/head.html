@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command Center</title>
+<meta name="claude:search" content="Persoonlijk command center met zijbalk voor vandaag, komende dagen, inbox, beoordelen, mensen, doelen en alle projecten en areas. Taken openen in een rustig paneel met datum, prioriteit en project als chips en met Claude-acties om op te splitsen, voor te bereiden of een briefing te schrijven. Per project een chat met Claude die gespreksnotities omzet in voorstellen. Papierkleurige ondergrond, diepgroen accent, limoengele markeerband; vergelijkbaar met Todoist plus een AI-assistent.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,650..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* VOICE work: direct, nuchter, rustig
+   IDEA een redactietafel met een assistent ernaast: links je bakken, midden de lijst, rechts de taak met Claude
+   PICTURE de lijst zelf: ronde vinkjes in prioriteitskleur, één prio met de markerband
+   COLOUR paper, ink, polder als merkkleur, marker één keer per view, signal voor te laat en p1
+   TYPE Bricolage Grotesque voor koppen, Geist voor tekst, Geist Mono voor labels
+   LAYOUT laptop: zijbalk 272px, lijst, paneel 440px; telefoon: menu boven, lijst, paneel onder de lijst */
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EC,#111413);--card:light-dark(#FFFFFF,#1A1E1C);--ink:light-dark(#15181B,#EEEDE6);--mut:light-dark(#585E62,#A2A8A3);--line:light-dark(#D9D5C9,#2E3431);--acc:light-dark(#1E4A38,#86C3A2);--onacc:light-dark(#F5F3EC,#111413);--soft:light-dark(#DCE7DE,#1D3328);--marker:#D4F04A;--onmarker:#15181B;--warn:light-dark(#B4410F,#F08A5D);--side:light-dark(#EDEAE0,#161A18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/24px Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',Geist,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0}
+.kick{font:500 13px/18px Geist,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--mut);margin:0}
+.mut{color:var(--mut)}
+.mk{background:linear-gradient(-2deg,transparent 10%,var(--marker) 10%,var(--marker) 90%,transparent 90%);color:var(--onmarker);padding:0 .12em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button,a.btn{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer}
+a.btn{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;font-size:16px}
+a.btn:hover{border-color:var(--acc)}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+.ghost{background:none;border-color:transparent}
+.ghost:hover{background:var(--card);border-color:var(--line)}
+input,select,textarea{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{padding:10px 12px;resize:vertical;line-height:24px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.danger{border-color:var(--warn);color:var(--warn);display:inline-flex;align-items:center;gap:6px}.danger:hover,.danger.on{background:var(--warn);border-color:var(--warn);color:var(--onacc)}.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.rtile{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}.rtile:hover{border-color:var(--acc)}.rtile b{font-size:16px}
+.kpib{height:6px;border-radius:3px;background:var(--line);margin:8px 0 0;overflow:hidden}.kpib span{display:block;height:100%;background:var(--acc)}
+.gform label{display:block;font-size:13px;color:var(--mut);margin:0 0 8px}.gform input,.gform textarea,.gform select{display:block;width:100%;margin-top:3px}.gnums{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.dag .dagdoel{margin:10px 0;font-size:14px}.hab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.habi{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer}.habi.on{background:var(--soft);border-color:var(--acc)}.habi .mut{font-size:12px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media (max-width:760px){.cols2{grid-template-columns:1fr}}
+</style>
+</head>

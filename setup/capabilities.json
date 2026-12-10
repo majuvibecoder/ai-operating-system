@@ -1,0 +1,43 @@
+{
+ "assets": {},
+ "db": {
+  "rules": [
+   {
+    "path": "items",
+    "read": "owner",
+    "write": "owner"
+   },
+   {
+    "path": "projects",
+    "read": "owner",
+    "write": "owner"
+   },
+   {
+    "path": "goals",
+    "read": "owner",
+    "write": "owner"
+   },
+   {
+    "path": "meta",
+    "read": "owner",
+    "write": "owner"
+   },
+   {
+    "path": "notes",
+    "read": "owner",
+    "write": "owner"
+   },
+   {
+    "path": "notebody",
+    "read": "owner",
+    "write": "owner"
+   }
+  ]
+ },
+ "desktop": {},
+ "dictation": {},
+ "sample": {
+  "images": true
+ },
+ "user": {}
+}
