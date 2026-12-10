@@ -24,6 +24,16 @@ Broncode van een persoonlijk Command Center: taken, projecten, doelen en notitie
 3. Daarna: publiceer een nieuwe versie op dezelfde slug. Declareer de capabilities opnieuw als ze veranderd zijn en laat `desktop: {}` staan.
 4. Werken er meerdere sessies aan de pagina, haal dan eerst de nieuwste `main` op en push na publiceren meteen, inclusief `app/index.html`.
 
+## Geplande taken opzetten
+
+De opdrachten staan in `docs/geplande-taken.md`. Vraagt de gebruiker om ze op te zetten:
+
+1. Vraag in één bericht: welke van de vijf (standaard alle vier zonder back-up), de tijdzone, de werkdagen, welke agenda-connector voor de dagstart en welke bron voor inbox sorteren (of overslaan). De back-up alleen als de repo privé is.
+2. Neem per taak het codeblok uit `docs/geplande-taken.md` als opdracht. Vervang `<SLUG>` door de slug hierboven en `<REPO>` door deze repo. Pas de bron of agenda in de tekst aan op het antwoord.
+3. Maak elke taak aan als geplande taak met een nieuwe sessie per keer (`create_trigger` met `create_new_session_on_fire: true`), het schema uit de tabel met `CRON_TZ=<tijdzone>` ervoor en de werkdagen van de gebruiker. Geef alleen de connectors mee die die taak nodig heeft. Pushmelding aan voor dagstart, weekly review en agents.
+4. Heeft de sessie geen tool om geplande taken te maken, zet dan per taak naam, schema en opdracht klaar en leg uit waar de gebruiker ze in Claude aanmaakt.
+5. Meld welke taken draaien, wanneer de eerste keer is en welke connectors er nog gekoppeld moeten worden.
+
 ## Vaste regels voor Claude en agents
 
 - Nieuwe instroom komt altijd binnen als `kind: inbox` met een `voorstel`. Nooit direct als taak.

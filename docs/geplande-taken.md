@@ -1,8 +1,8 @@
 # Geplande taken (voorbeelden)
 
-Het Command Center werkt prima zonder geplande taken. Wil je dat Claude elke ochtend je dag klaarzet of 's nachts een back-up maakt, maak dan geplande taken aan in een Claude Project (of als losse geplande taak) met deze repo erbij. Hieronder staan vijf voorbeelden. Pas tijden, werkdagen en bronnen aan op je eigen week.
+Het Command Center werkt prima zonder geplande taken. Wil je dat Claude elke ochtend je dag klaarzet of 's nachts een back-up maakt, zeg dan in een Claude Code-sessie met je repo: *"Zet de geplande taken op"*. Claude vraagt welke je wilt, je tijdzone, werkdagen, agenda en bron, vult de opdrachten hieronder in en maakt ze aan (zie `CLAUDE.md`, sectie Geplande taken opzetten). Je kunt ze ook zelf aanmaken met de opdrachten hieronder.
 
-Vervang overal `<SLUG>` door de slug van je eigen artifact (staat in `meta/settings.slug` en bovenaan `CLAUDE.md`) en `<REPO>` door je eigen repo (`gebruiker/naam`).
+Zelf aanmaken: vervang overal `<SLUG>` door de slug van je eigen artifact (staat in `meta/settings.slug` en bovenaan `CLAUDE.md`) en `<REPO>` door je eigen repo (`gebruiker/naam`).
 
 | Naam | Schema (cron, je eigen tijdzone) | Wat | Nodig |
 | --- | --- | --- | --- |

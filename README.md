@@ -32,7 +32,8 @@ Je hebt een Claude-abonnement nodig met artifacts en Claude Code op het web of i
 
 4. **Open de link.** De pagina is leeg. Ga naar **Instellingen** en vul bij *Over jou* in wie je bent, wat je rol is, welke dagen je werkt en hoe Claude moet schrijven. Claude leest dat bij elke vraag in het Command Center mee.
 5. **Maak je eerste projecten en areas** via het menu en zet taken in de inbox. Snelinvoer werkt zoals in Todoist: `morgen 10:00 #project p1 @next`.
-6. **Optioneel:** installeer de pagina als app (menu van het artifact, *Install as app*), maak in Claude een Project voor je Command Center en plak de link bij *Instellingen, Standaard Claude Project*.
+6. **Geplande taken (optioneel):** zeg in dezelfde sessie *"Zet ook de geplande taken op"*. Claude vraagt welke je wilt, je tijdzone en werkdagen en welke agenda en bron je gebruikt, en maakt ze daarna voor je aan. Meer daarover hieronder.
+7. **Optioneel:** installeer de pagina als app (menu van het artifact, *Install as app*), maak in Claude een Project voor je Command Center en plak de link bij *Instellingen, Standaard Claude Project*.
 
 ## Werken met Claude buiten de pagina
 
