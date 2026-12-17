@@ -109,6 +109,8 @@ def main():
         if not base:
             if para == "archief":
                 base = "4-archief"
+            elif para == "weekly":
+                base = os.path.join("3-resources", "weekly-reviews")
             elif para == "resource":
                 tags = n.get("tags") or []
                 base = os.path.join("3-resources", slug(tags[0]) if tags else "algemeen")
