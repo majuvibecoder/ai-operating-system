@@ -4,36 +4,70 @@ Een persoonlijk Command Center voor taken, projecten, doelen en notities, dat dr
 
 Deze repo is een lege starter. Er staat geen data in. Je zet je eigen versie op in je eigen Claude-account en alles wat je erin zet, blijft van jou.
 
+**Nieuw in versie 2:** rustige Vandaag met tijdlijn, agenda in Komende, Daily, vrije dagen en vakantie, kwartaal- en jaarreview stap voor stap, mobiele weergave en nieuwe geplande taken. Alles staat in [docs/nieuw.md](docs/nieuw.md).
+
 ## Wat zit erin
 
-- Vandaag, Komende, Inbox, Afgerond, Zoeken (Ctrl/Cmd+K)
+- Vandaag met lijst of tijdlijn, Komende met lijst of agenda, Inbox, Afgerond, Zoeken (Ctrl/Cmd+K)
+- Daily: daily start en review, habits, je dagstart en je doelen op één pagina
 - Projecten en areas volgens PARA, met uitkomst, deadline en een eigen Claude-chat
-- Doelen per jaar, kwartaal en week, met KPI's en een weekly review
+- Doelen per jaar, kwartaal en week, met KPI's, weekly review, kwartaalreview en jaarreview
 - Notities met een editor, links tussen notities en taken, afbeeldingen en pdf's
 - Mensen: wat je hebt gedelegeerd of waarop je wacht, per persoon
-- Habits, routines en een daily start en review
+- Werk en eigen gescheiden: na 17:00, op vrije dagen en op vakantie staat je eigen werk bovenaan
 - Beoordelen: alles wat Claude voor je maakt, staat daar tot jij het bekijkt
+- Geplande taken die je dag klaarzetten, je inbox sorteren en opdrachten op de achtergrond uitvoeren
 
-## Opzetten met Claude (10 minuten)
+## Stappenplan
 
-Je hebt een Claude-abonnement nodig met artifacts en Claude Code op het web of in de desktop-app.
+Je hebt een Claude-abonnement nodig met artifacts en Claude Code (op claude.ai/code of in de desktop-app). Reken op een half uur, waarvan tien minuten voor de pagina zelf.
 
-1. **Maak je eigen kopie.** Klik op GitHub op *Use this template* (of fork) en maak een **privé**-repo aan. Privé, omdat de optionele back-up later je taken en notities in die repo zet.
-2. **Open een sessie in Claude Code** met jouw repo erbij (claude.ai/code of de desktop-app).
-3. **Geef Claude deze opdracht:**
+### 1. Je eigen kopie
 
-   ```
-   Zet mijn Command Center op uit deze repo. Volg CLAUDE.md, sectie Publiceren:
-   bouw app/index.html, publiceer het als nieuw artifact "Command Center",
-   declareer de capabilities uit setup/capabilities.json, schrijf setup/schema.json
-   naar meta/schema en de slug naar meta/settings. Zet de slug in CLAUDE.md,
-   commit en push. Geef me daarna de link naar het artifact.
-   ```
+Klik op GitHub op *Use this template* (of fork) en maak een **privé**-repo aan. Privé, omdat de optionele back-up later je taken en notities in die repo zet.
 
-4. **Open de link.** De pagina is leeg. Ga naar **Instellingen** en vul bij *Over jou* in wie je bent, wat je rol is, welke dagen je werkt en hoe Claude moet schrijven. Claude leest dat bij elke vraag in het Command Center mee.
-5. **Maak je eerste projecten en areas** via het menu en zet taken in de inbox. Snelinvoer werkt zoals in Todoist: `morgen 10:00 #project p1 @next`.
-6. **Geplande taken (optioneel):** zeg in dezelfde sessie *"Zet ook de geplande taken op"*. Claude vraagt welke je wilt, je tijdzone en werkdagen en welke agenda en bron je gebruikt. Daarna maakt Claude ze voor je aan. Meer daarover hieronder.
-7. **Optioneel:** installeer de pagina als app (menu van het artifact, *Install as app*), maak in Claude een Project voor je Command Center en plak de link bij *Instellingen, Standaard Claude Project*.
+### 2. De pagina opzetten
+
+Maak in Claude Code een **Project** aan (bijvoorbeeld "Command Center") met jouw repo erbij en start daarin een sessie. Geef Claude deze opdracht:
+
+```
+Zet mijn Command Center op uit deze repo. Volg CLAUDE.md, sectie Publiceren:
+bouw app/index.html, publiceer het als nieuw artifact "Command Center",
+declareer de capabilities uit setup/capabilities.json, schrijf setup/schema.json
+naar meta/schema en de slug naar meta/settings. Zet de slug in CLAUDE.md,
+commit en push. Geef me daarna de link naar het artifact.
+```
+
+### 3. Jezelf voorstellen
+
+Open de link. De pagina is leeg. Ga naar **Instellingen** en vul bij *Over jou* in wie je bent, wat je rol is, welke dagen je werkt, welke projecten eigen of privé zijn en hoe Claude moet schrijven. Claude leest dat bij elke vraag in het Command Center mee, ook in de geplande taken.
+
+### 4. Vullen
+
+Maak je projecten en areas via het menu (type *klant* of *rol* voor werk, *eigen* of *prive* voor de rest) en zet taken in de inbox. Snelinvoer werkt zoals in Todoist: `morgen 10:00 #project p1 @next 30m`.
+
+### 5. Geplande taken en agents
+
+Zeg in dezelfde sessie: *"Zet ook de geplande taken op"*. Claude vraagt welke je wilt, je tijdzone, je werkdagen en vrije dagen, welke agenda je gebruikt en of je pushmeldingen wilt. Daarna maakt Claude ze aan. Zo draaien ze goed:
+
+- **Koppel eerst je agenda** (Google Calendar, Outlook of Notion Calendar) aan het Project. De dagstart en inbox sorteren halen daar je afspraken uit voor de tijdlijn en de agenda.
+- **Elke taak draait in een nieuwe sessie** in je Project. Je ziet elke run als eigen thread terug.
+- **Agents testen:** open een taak, schrijf bij *Opdracht voor Claude* wat je wilt (bijvoorbeeld "Schrijf een conceptmail met de stand van zaken") en klik **Op de achtergrond**. Vraag Claude daarna de agents-taak één keer met de hand te draaien. Het resultaat staat in **Beoordelen**. Lukt dat, dan draait de agent vanzelf om de twee uur op werkdagen.
+- **Pushmeldingen:** zet de Claude-app op je telefoon en sta meldingen toe. De opdrachten sturen zelf een melding als er iets klaarstaat.
+- **Niveau 3 (extern)** voert een agent nooit uit: mail versturen of iets in een ander systeem wijzigen doe je samen met Claude in het Command Center.
+- De back-up alleen in een privé-repo, liefst op een zuinig model.
+
+Meer over elke taak en de opdrachten zelf: [docs/geplande-taken.md](docs/geplande-taken.md).
+
+### 6. Afmaken
+
+- Installeer de pagina als app (menu van het artifact, *Install as app*). Je krijgt een eigen icoon en links naar chats openen in de desktop-app.
+- Plak de link van je Claude Project bij *Instellingen, Standaard Claude Project*. Dan opent *Open in Claude* in een taak dat Project.
+- Zet in dat Project de instructie hieronder, zodat Claude taken en notities zelf ophaalt.
+
+## Bijwerken van versie 1
+
+Heb je de eerste versie al draaien? Haal de nieuwe versie van deze starter in je eigen repo (of laat Claude dat doen) en zeg in een sessie: *"Werk mijn Command Center bij naar de nieuwe versie van de starter"*. Claude publiceert de nieuwe pagina op dezelfde link, werkt het schema bij en zet de geplande taken opnieuw op. Je data blijft staan.
 
 ## Werken met Claude buiten de pagina
 
@@ -47,10 +81,6 @@ de context op met de databasetools van claude-artifacts (db_get, slug <SLUG>): b
 het item, de subtaken (items met parent <id>) en de notities die ernaar linken, bij een
 notitie notes/<id> en notebody/<id>. Werk daarna met mij verder aan die taak of notitie.
 ```
-
-## Geplande taken (optioneel)
-
-In `docs/geplande-taken.md` staan vijf voorbeelden: een dagstart die je agenda en dag klaarzet, een inbox-sorteerder, een voorbereiding voor de weekly review, een achtergrond-agent en een nachtelijke back-up. Maak ze aan als geplande taak in een Claude Project met jouw repo erbij en pas tijden en bronnen aan.
 
 ## De pagina aanpassen
 
